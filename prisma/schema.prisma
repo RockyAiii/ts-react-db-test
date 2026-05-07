@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Account {
+  id String @id @default(uuid())
+
+  name String
+
+  locations Location[]
+
+  @@unique([name])
+}
+
+model Location {
+  id        String @id @default(uuid())
+  accountId String
+
+  region   String
+  country  String
+  building String
+
+  accounts Account @relation(fields: [accountId], references: [id])
+}
